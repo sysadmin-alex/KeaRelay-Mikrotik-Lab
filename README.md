@@ -208,6 +208,9 @@ On the router:
 /ip dhcp-relay print detail
 ```
 
+<img width="501" height="784" alt="kea-conf" src="https://github.com/user-attachments/assets/f1959f1f-5b2d-4877-94c5-bae4b58b188c" />
+
+
 ## Troubleshooting
 
 These are the problems I actually hit while building this, and how I found them.
@@ -234,8 +237,9 @@ Lessons learned:
 ```
 .
 ├── README.md
-├── docs/            topology diagram, screenshots
+├── screenshots/            topology diagram, screenshots
 ├── configs/         r1.txt, r2.txt, kea-dhcp4.conf
+├── gns3/          gns3 files
 ```
 
 ## Roadmap
@@ -244,3 +248,6 @@ Lessons learned:
 - [x] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
 - [x] Stage 3: second router (r2), VLAN 30 at the branch, relay across the routed link (its a static route to r1)
 - [ ] Stage 4: Unbound DNS, static reservations, internet access via NAT, failure tests, Packet Tracer version
+
+##What I learned:
+  Subnet Masks, MikroTik Syntax, GNS3 Layouts, nmtui, how to configure Kea-DHCP4 and how to troubleshoot VMs as well as IP Routes..
