@@ -13,7 +13,11 @@ A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CH
 | Network | Subnet | Gateway | Notes |
 |---|---|---|---|
 | Services (Kea VM) | 10.0.99.0/24 | 10.0.99.1 (r1 ether1) | Kea server is 10.0.99.10, static |
-| Clients | 10.0.10.0/24 | 10.0.10.1 (r1 ether2) | DHCP pool 10.0.10.100 to 10.0.10.200 |
+| Users | 10.0.10.0/24 | 10.0.10.1 (r1 ether2) | DHCP pool 10.0.10.100 to 10.0.10.200 |
+| Guests | 10.0.30.0/24 | 10.0.30.1 | DHCP pool 10.0.30.100 to 10.0.30.200 |
+| Staff | 10.0.20.0/24 | 10.0.20.1 | DHCP pool 10.0.20.100 to 10.0.20.200 |
+
+
 
 Addresses .2 to .99 in the client subnet are left free for static devices.
 
