@@ -13,3 +13,7 @@ add dhcp-server=10.0.99.10 disabled=no interface=vlan20 local-address=10.0.20.1 
 add disabled=no dst-address=10.0.30.0/24 gateway=10.0.0.2
 /system logging
 add topics=dhcp
+/system ntp client
+set enabled=yes
+/system ntp client servers
+add address=10.0.99.10
