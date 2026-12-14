@@ -210,21 +210,69 @@ On the router:
 /ip dhcp-relay print detail
 ```
 
-## BONUS
-I also set up KeaRelayVM as an NTP server for the whole topology and configured the routers NTP servers to 10.0.99.10
-  on KeaRelayVM:
-    systemctl enable --now chronyd && into chrony.conf ->
-    server 0.gr.pool.ntp.org iburst
-    allow 10.0.0.0/16
-    local stratum 10
+BONUS
 
-  on r1/r2 (MikroTik CHR):
+I also set up KeaRelayVM (10.0.99.10) as an NTP and DNS server for the whole topology.
+
+1. NTP Server Configuration (chronyd)
+
+On KeaRelayVM:
+Enable chronyd and add the following to /etc/chrony.conf:
+bash
+systemctl enable --now chronyd
+text
+server 0.gr.pool.ntp.org iburst
+allow 10.0.0.0/16
+local stratum 10
+
+Allow NTP through the firewall:
+bash
+firewall-cmd --add-service=ntp --permanent
+firewall-cmd --reload
+On r1/r2 (MikroTik CHR):
+routeros
 /system/ntp/client/set enabled=yes servers=10.0.99.10
-/system/ntp/client/print   <-- to confirm
+/system/ntp/client/print   # to confirm
 
-What I also wanted to do is configure Unbound DNS on KeaRelayVM for the whole network
-##/etc/unbound/conf.d/lab.conf:
-<img width="442" height="418" alt="image" src="https://github.com/user-attachments/assets/a67d39e0-1b1c-45ea-94c7-f875e7480345" />
+2. Unbound DNS Configuration
+
+I configured Unbound DNS on KeaRelayVM for local name resolution and upstream forwarding.
+/etc/unbound/conf.d/lab.conf:
+yaml
+server:
+    interface: 0.0.0.0
+    port: 53
+
+    # Who can ask
+    access-control: 127.0.0.0/8 allow
+    access-control: 10.0.0.0/16 allow
+
+    # Hide server info
+    hide-identity: yes
+    hide-version: yes
+
+    # Local zone & records
+    local-zone: "lan.com." static
+    local-data: "keavm.lan.com. IN A 10.0.99.10"
+    local-data: "r1.lan.com. IN A 10.0.0.1"
+    local-data: "r2.lan.com. IN A 10.0.0.2"
+    local-data-ptr: "10.0.99.10 keavm.lan.com."
+    local-data-ptr: "10.0.0.1 r1.lan.com."
+    local-data-ptr: "10.0.0.2 r2.lan.com."
+
+    private-address: 10.0.0.0/16
+
+forward-zone:
+    name: "."
+    forward-addr: 1.1.1.1
+    forward-addr: 8.8.8.8
+Χρησιμοποιήστε τον κώδικα με προσοχή.
+Apply firewall rules, enable the service, and test:
+bash
+firewall-cmd --add-service=dns --permanent
+firewall-cmd --reload
+systemctl enable --now unbound
+ping cloudflare.com
 
 ## Troubleshooting
 
@@ -261,7 +309,8 @@ Lessons learned:
 - [x] Stage 1: Kea DHCP, one MikroTik relay, three clients
 - [x] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
 - [x] Stage 3: second router (r2), VLAN 30 at the branch, relay across the routed link (its a static route to r1)
-- [ ] Stage 4: Unbound DNS, static reservations, internet access via NAT, failure tests, Packet Tracer version
+- [x] Stage 4: Unbound DNS, internet access via NAT
+- [ ] Stage 5: Static Reservations + PXE served over TFTP for Zombie VMs!
 
 ## What I learned:
   Subnet Masks, MikroTik Router Syntax, GNS3 Layouts, nmtui, how to configure Kea-DHCP4 and how to troubleshoot VM Network Cards as well as IP Routes..
