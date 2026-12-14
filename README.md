@@ -1,8 +1,8 @@
 # Rocky Linux Kea DHCP server with a MikroTik relay (GNS3)
 
-A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CHR router relays DHCP requests from a client network to it. Three virtual PCs get their addresses from the central server across a routed hop.
+A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CHR router relays DHCP requests. Virtual PCs get their addresses from the central server across a routed hop.
 
-**Status:** Stage 1 complete (single router, single client subnet). VLANs, a second site and OSPF are planned, see [Roadmap](#roadmap).
+**Status:** Stage 3 complete (2 routers, 2 switches, 3 vlans configured). See [Roadmap](#roadmap).
 
 ## Topology
 
