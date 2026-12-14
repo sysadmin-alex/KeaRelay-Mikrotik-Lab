@@ -14,10 +14,8 @@ A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CH
 |---|---|---|---|
 | Services (Kea VM) | 10.0.99.0/24 | 10.0.99.1 (r1 ether1) | Kea server is 10.0.99.10, static |
 | Users | 10.0.10.0/24 | 10.0.10.1 (r1 ether2) | DHCP pool 10.0.10.100 to 10.0.10.200 |
-| Guests | 10.0.30.0/24 | 10.0.30.1 | DHCP pool 10.0.30.100 to 10.0.30.200 |
 | Staff | 10.0.20.0/24 | 10.0.20.1 | DHCP pool 10.0.20.100 to 10.0.20.200 |
-
-
+| Guests | 10.0.30.0/24 | 10.0.30.1 | DHCP pool 10.0.30.100 to 10.0.30.200 |
 
 Addresses .2 to .99 in the client subnet are left free for static devices.
 
@@ -218,13 +216,13 @@ These are the problems I actually hit while building this, and how I found them.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Rocky interface shows `disconnected`, only loopback has an IP | No connection profile for the interface | Create a static profile with `nmcli`, make sure the link is cabled and both nodes are running |
+| Rocky interface shows `disconnected`, only loopback has an IP | No connection profile for the interface | Create a static profile with `nmtui`, make sure the link is cabled and both nodes are running |
 | Client says no DHCP server found, but pings work | The relay was bound to the wrong router port (ether1 instead of the switch-facing ether2) | Recreate the relay with `interface=` set to the port the clients are on. Identify ports with `/interface print stats` and watch which RX counter increases |
-| Host not reachable from a PC | Switch ports on different VLANs, or the router address on the wrong port | Set the router port and all PC ports to `access` with the same VLAN, check `/ip address print` |
+| Host not reachable from a PC | The interface IP was on the wrong port | Set the correct interface IP and all PC ports to `access` with the same VLAN, check `/ip address print` |
 | `bridge 'ethernet0.vnet' already exist` (uBridge) | Stale uBridge state after a crash or a redrawn link | Stop nodes, delete the link, end leftover `ubridge.exe` and `gns3server.exe` in Task Manager, reopen GNS3, redraw the link |
 | `vnet ethernet0.vnet not in VMX file` | The VM's adapter was NAT, not a custom VMnet | Power off the VM, set the adapter to a custom VMnet in VMware, then redraw the link |
 | `No VMnet interface available between vmnet2 and vmnet19` | GNS3 cannot see VMnets that have no host adapter | In the VMware Virtual Network Editor, add the VMnet with "Connect a host virtual adapter" ticked and the local DHCP service off, then restart GNS3 |
-| VMware says `Internal error` opening the VM | Leftover `.lck` folders or a damaged `.vmx` after GNS3 edited it | Close everything, delete the `.lck` folders, check the `.vmx` for duplicated `ethernet0` lines. Back up the folder first |
+| VMware says `Internal error` opening the VM |  At faultw as a damaged `.vmx` after GNS3 edited it | Close everything, delete the `.lck` folders, check the `.vmx` for duplicated `ethernet0` lines. Back up the folder first |
 
 Lessons learned:
 
@@ -250,5 +248,5 @@ Lessons learned:
 - [x] Stage 3: second router (r2), VLAN 30 at the branch, relay across the routed link (its a static route to r1)
 - [ ] Stage 4: Unbound DNS, static reservations, internet access via NAT, failure tests, Packet Tracer version
 
-##What I learned:
-  Subnet Masks, MikroTik Syntax, GNS3 Layouts, nmtui, how to configure Kea-DHCP4 and how to troubleshoot VMs as well as IP Routes..
+## What I learned:
+  Subnet Masks, MikroTik Router Syntax, GNS3 Layouts, nmtui, how to configure Kea-DHCP4 and how to troubleshoot VM Network Cards as well as IP Routes..
