@@ -455,6 +455,21 @@ These are real issues I ran into while building the lab.
 └── gns3/
 ```
 
+## Skills Demonstrated
+
+- DHCP relay architecture
+- MikroTik RouterOS administration
+- VLAN implementation
+- Inter-VLAN routing
+- Static routing
+- Rocky Linux administration
+- Kea DHCP deployment
+- Unbound DNS deployment
+- Chrony NTP deployment
+- Packet capture analysis
+- Network troubleshooting
+- GNS3 lab design
+
 ---
 
 ## Roadmap
@@ -466,18 +481,3 @@ These are real issues I ran into while building the lab.
 - [ ] Stage 5: Static reservations and PXE booting over TFTP
 
 ---
-
-## What I Learned
-
-This project taught me a lot more than just how to hand out IP addresses.
-
-- How DHCP relays work across routed networks
-- How Kea uses relay information to identify client subnets
-- VLAN configuration and MikroTik RouterOS syntax
-- Static routing between sites
-- DNS and NTP deployment using Unbound and Chrony
-- Rocky Linux networking with `nmtui`
-- VMware and GNS3 integration
-- Packet-level troubleshooting using captures and logs
-
-The biggest takeaway was that a successful ping doesn't necessarily mean a service is working. Most of the answers ended up being hidden somewhere in a relay configuration, routing table, packet capture, or log file. Learning how to systematically find those answers was probably more valuable than getting DHCP working in the first place.
