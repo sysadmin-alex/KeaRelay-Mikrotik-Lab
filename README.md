@@ -131,9 +131,6 @@ Always validate before restarting:
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
-sudo systemctl enable --now kea-dhcp4
-ss -ulpn | grep :67
-tail -f /var/log/kea/kea-dhcp4.log
 ```
 The fun part is watching the DORA (Discover, Offer, Request, Acknowledge) request live through the linux server...
 <img width="666" height="222" alt="dora" src="https://github.com/user-attachments/assets/34ccddc7-5c1b-436f-81fa-96747c44c387" />
@@ -210,8 +207,6 @@ On the router:
 /log print follow
 /ip dhcp-relay print detail
 ```
-
-Add screenshots of a client getting an address and the Kea log to `docs/`.
 
 ## Troubleshooting
 
