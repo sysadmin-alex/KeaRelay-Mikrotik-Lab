@@ -1,0 +1,11 @@
+/interface vlan
+add comment=guests interface=ether2 name=vlan30 vlan-id=30
+/ip address
+add address=10.0.0.2/30 interface=ether1 network=10.0.0.0
+add address=10.0.30.1/24 interface=vlan30 network=10.0.30.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip dhcp-relay
+add dhcp-server=10.0.99.10 disabled=no interface=vlan30 local-address=10.0.30.1 name=relay30
+/ip route
+add disabled=no dst-address=0.0.0.0/0 gateway=10.0.0.1

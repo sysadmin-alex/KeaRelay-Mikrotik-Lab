@@ -1,0 +1,15 @@
+/interface vlan
+add comment=users interface=ether2 name=vlan10 vlan-id=10
+add comment=staff interface=ether2 name=vlan20 vlan-id=20
+/ip address
+add address=10.0.99.1/24 comment=KeaRelay interface=ether1 network=10.0.99.0
+add address=10.0.10.1/24 interface=vlan10 network=10.0.10.0
+add address=10.0.20.1/24 interface=vlan20 network=10.0.20.0
+add address=10.0.0.1/30 interface=ether3 network=10.0.0.0
+/ip dhcp-relay
+add dhcp-server=10.0.99.10 disabled=no interface=vlan10 local-address=10.0.10.1 name=relay10
+add dhcp-server=10.0.99.10 disabled=no interface=vlan20 local-address=10.0.20.1 name=relay20
+/ip route
+add disabled=no dst-address=10.0.30.0/24 gateway=10.0.0.2
+/system logging
+add topics=dhcp
