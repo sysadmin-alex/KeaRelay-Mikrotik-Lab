@@ -212,9 +212,6 @@ On the router:
 /ip dhcp-relay print detail
 ```
 
-<img width="501" height="784" alt="kea-conf" src="https://github.com/user-attachments/assets/f1959f1f-5b2d-4877-94c5-bae4b58b188c" />
-
-
 ## Troubleshooting
 
 These are the problems I actually hit while building this, and how I found them.
