@@ -1,24 +1,12 @@
 # Rocky Linux Kea DHCP server with a MikroTik relay (GNS3)
 
-A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CHR router relays DHCP requests from a client network to it. Three virtual PCs get their addresses from the central server across a routed hop.
+A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CHR router relays DHCP requests. Virtual PCs get their addresses from the central server across a routed hop.
 
-**Status:** Stage 1 complete (single router, single client subnet). VLANs, a second site and OSPF are planned, see [Roadmap](#roadmap).
+**Status:** Stage 3 complete (2 routers, 2 switches, 3 vlans configured). See [Roadmap](#roadmap).
 
 ## Topology
 
-```
-   KeaRelay VM (Rocky Linux 9)
-   Kea DHCP, 10.0.99.10/24
-            |
-          ether1   10.0.99.1/24
-     [ r1, MikroTik CHR ]   DHCP relay
-          ether2   10.0.10.1/24
-            |
-     GNS3 Ethernet switch
-        /    |    \
-     PC1    PC2    PC3
-     (VPCS clients, DHCP)
-```
+<img width="726" height="541" alt="toplogy" src="https://github.com/user-attachments/assets/e2ff935f-d63d-422d-b6ce-6e2c29c6b2dc" />
 
 ## IP plan
 
@@ -53,13 +41,7 @@ Kea needs two things for this to work: a `subnet4` block that contains the relay
 
 ### 1. Rocky VM network
 
-The VM's interface (`ens36` here, check yours with `nmcli device status`) needs a static profile. It shows as `disconnected` until one exists.
-
-```bash
-nmcli con add type ethernet ifname ens36 con-name lab \
-  ipv4.method manual ipv4.addresses 10.0.99.10/24 ipv4.gateway 10.0.99.1
-nmcli con up lab
-```
+I configured a static ip on the Kea-DHCP-VM through nmtui: 10.0.99.10 with GW 10.0.99.1
 
 ### 2. Install Kea and allow DHCP through the firewall
 
@@ -107,6 +89,22 @@ sudo firewall-cmd --reload
         "option-data": [
           { "name": "routers", "data": "10.0.10.1" }
         ]
+      },
+      {
+        "id": 20,
+        "subnet": "10.0.20.0/24",
+        "pools": [ { "pool": "10.0.20.100 - 10.0.20.200" } ],
+        "option-data": [
+          { "name": "routers", "data": "10.0.20.1" }
+        ]
+      },
+      {
+        "id": 30,
+        "subnet": "10.0.30.0/24",
+        "pools": [{ "pool": "10.0.30.100 - 10.0.30.200" }],
+        "option-data": [{
+          "name": "routers", "data": "10.0.30.1"
+        }]
       }
     ],
 
@@ -126,34 +124,57 @@ sudo firewall-cmd --reload
 Notes:
 
 - `dhcp-socket-type: udp` is used because every client is behind a relay.
-- The `domain-name` is `lab.internal`. I avoided `.local` because it is reserved for mDNS and can cause slow or failing lookups.
-- The `domain-name-servers` option points at the Kea VM. A DNS service (Unbound) is planned but not set up yet.
+- The `domain-name` is `lan.com`. 
+- - The `domain-name-servers` option points at the Kea VM. A DNS service (Unbound) is planned but not set up yet.
 
 Always validate before restarting:
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 sudo systemctl enable --now kea-dhcp4
+ss -ulpn | grep :67
+tail -f /var/log/kea/kea-dhcp4.log
 ```
+The fun part is watching the DORA (Discover, Offer, Request, Acknowledge) request live through the linux server...
+<img width="666" height="222" alt="dora" src="https://github.com/user-attachments/assets/34ccddc7-5c1b-436f-81fa-96747c44c387" />
 
 ### 4. Router configuration (MikroTik CHR)
 
-Exported config (also in `configs/r1/`):
+Exported config (also in `configs/r1.txt`):
 
 ```
+/interface vlan
+add comment=users interface=ether2 name=vlan10 vlan-id=10
+add comment=staff interface=ether2 name=vlan20 vlan-id=20
 /ip address
 add address=10.0.99.1/24 comment=KeaRelay interface=ether1 network=10.0.99.0
-add address=10.0.10.1/24 interface=ether2 network=10.0.10.0
+add address=10.0.10.1/24 interface=vlan10 network=10.0.10.0
+add address=10.0.20.1/24 interface=vlan20 network=10.0.20.0
+add address=10.0.0.1/30 interface=ether3 network=10.0.0.0
 /ip dhcp-relay
-add dhcp-server=10.0.99.10 disabled=no interface=ether2 local-address=10.0.10.1 name=KeaRelay
+add dhcp-server=10.0.99.10 disabled=no interface=vlan10 local-address=10.0.10.1 name=relay10
+add dhcp-server=10.0.99.10 disabled=no interface=vlan20 local-address=10.0.20.1 name=relay20
+/ip route
+add disabled=no dst-address=10.0.30.0/24 gateway=10.0.0.2
 /system logging
 add topics=dhcp
 ```
 
-- `ether1` faces the Kea VM, `ether2` faces the switch.
-- The relay's `interface` must be the port the clients are on.
-- `local-address` must be the router's address on the client network. Kea uses it to pick the subnet.
-- No DHCP server runs on the router, otherwise it would compete with Kea.
+### Router2 Config:
+```
+/interface vlan
+add comment=guests interface=ether2 name=vlan30 vlan-id=30
+/ip address
+add address=10.0.0.2/30 interface=ether1 network=10.0.0.0
+add address=10.0.30.1/24 interface=vlan30 network=10.0.30.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip dhcp-relay
+add dhcp-server=10.0.99.10 disabled=no interface=vlan30 local-address=10.0.30.1 name=relay30
+/ip route
+add disabled=no dst-address=0.0.0.0/0 gateway=10.0.0.1
+
+```
 
 ### 5. GNS3 notes
 
@@ -200,8 +221,6 @@ These are the problems I actually hit while building this, and how I found them.
 |---|---|---|
 | Rocky interface shows `disconnected`, only loopback has an IP | No connection profile for the interface | Create a static profile with `nmcli`, make sure the link is cabled and both nodes are running |
 | Client says no DHCP server found, but pings work | The relay was bound to the wrong router port (ether1 instead of the switch-facing ether2) | Recreate the relay with `interface=` set to the port the clients are on. Identify ports with `/interface print stats` and watch which RX counter increases |
-| `kea-dhcp4 -t` reports errors | Stock sample config left in the file (missing commas, duplicate options, trailing commas) | Start from a clean minimal file. `python3 -m json.tool <file>` shows the exact line |
-| PC3 could not ping anyone | PC3 was cabled straight to the router instead of the switch | Redraw the link to a switch port, check every link dot is green and every PC is started |
 | Host not reachable from a PC | Switch ports on different VLANs, or the router address on the wrong port | Set the router port and all PC ports to `access` with the same VLAN, check `/ip address print` |
 | `bridge 'ethernet0.vnet' already exist` (uBridge) | Stale uBridge state after a crash or a redrawn link | Stop nodes, delete the link, end leftover `ubridge.exe` and `gns3server.exe` in Task Manager, reopen GNS3, redraw the link |
 | `vnet ethernet0.vnet not in VMX file` | The VM's adapter was NAT, not a custom VMnet | Power off the VM, set the adapter to a custom VMnet in VMware, then redraw the link |
@@ -221,16 +240,12 @@ Lessons learned:
 .
 ├── README.md
 ├── docs/            topology diagram, screenshots
-├── configs/
-│   ├── rocky/       kea-dhcp4.conf
-│   └── r1/          RouterOS export
-├── gns3/            .gns3 project file (no disk images)
-└── tests/           test results
+├── configs/         r1.txt, r2.txt, kea-dhcp4.conf
 ```
 
 ## Roadmap
 
 - [x] Stage 1: Kea DHCP, one MikroTik relay, three clients
-- [ ] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
-- [ ] Stage 3: second router (r2), OSPF between sites, VLAN 30 at the branch, relay across the routed link
+- [x] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
+- [x] Stage 3: second router (r2), VLAN 30 at the branch, relay across the routed link (its a static route to r1)
 - [ ] Stage 4: Unbound DNS, static reservations, internet access via NAT, failure tests, Packet Tracer version
