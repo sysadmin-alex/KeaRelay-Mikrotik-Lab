@@ -214,8 +214,14 @@ add dhcp-server=10.0.99.10 disabled=no interface=vlan20 local-address=10.0.20.1 
 /ip route
 add disabled=no dst-address=10.0.30.0/24 gateway=10.0.0.2
 
+/system ntp client
+set enabled=yes
+/system ntp client servers
+add address=10.0.99.10
+
 /system logging
 add topics=dhcp
+
 ```
 
 ---
@@ -235,6 +241,11 @@ add dhcp-server=10.0.99.10 disabled=no interface=vlan30 local-address=10.0.30.1 
 
 /ip route
 add disabled=no dst-address=0.0.0.0/0 gateway=10.0.0.1
+
+/system ntp client
+set enabled=yes
+/system ntp client servers
+add address=10.0.99.10
 ```
 
 ---
@@ -439,6 +450,7 @@ These are real issues I ran into while building the lab.
 ├── configs/
 │   ├── r1.txt
 │   ├── r2.txt
+│   ├── unbound.conf
 │   └── kea-dhcp4.conf
 └── gns3/
 ```
