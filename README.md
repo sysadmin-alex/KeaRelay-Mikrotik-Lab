@@ -6,7 +6,7 @@ A small network lab where one Rocky Linux server runs Kea DHCP and a MikroTik CH
 
 ## Topology
 
-<img width="726" height="541" alt="toplogy" src="https://github.com/user-attachments/assets/e2ff935f-d63d-422d-b6ce-6e2c29c6b2dc" />
+<img width="1035" height="665" alt="image" src="https://github.com/user-attachments/assets/b45e7851-c189-42c2-8997-388bbee51250" />
 
 ## IP plan
 
@@ -210,6 +210,22 @@ On the router:
 /ip dhcp-relay print detail
 ```
 
+## BONUS
+I also set up KeaRelayVM as an NTP server for the whole topology and configured the routers NTP servers to 10.0.99.10
+  on KeaRelayVM:
+    systemctl enable --now chronyd && into chrony.conf ->
+    server 0.gr.pool.ntp.org iburst
+    allow 10.0.0.0/16
+    local stratum 10
+
+  on r1/r2 (MikroTik CHR):
+/system/ntp/client/set enabled=yes servers=10.0.99.10
+/system/ntp/client/print   <-- to confirm
+
+What I also wanted to do is configure Unbound DNS on KeaRelayVM for the whole network
+##/etc/unbound/conf.d/lab.conf:
+<img width="442" height="418" alt="image" src="https://github.com/user-attachments/assets/a67d39e0-1b1c-45ea-94c7-f875e7480345" />
+
 ## Troubleshooting
 
 These are the problems I actually hit while building this, and how I found them.
@@ -227,7 +243,6 @@ These are the problems I actually hit while building this, and how I found them.
 Lessons learned:
 
 - Do not tick "Allow GNS3 to override non custom VMware adapter". It rewrites the VM's `.vmx` and broke the VM once. Set the adapter by hand in VMware instead.
-- Install packages while the VM still has internet (NAT adapter), then switch the adapter to the lab VMnet.
 - A successful ping only proves layer 3. Use `tcpdump -ni any port 67 or port 68` on the server and a GNS3 packet capture on the link to see where a DHCP exchange stops.
 - Work outward from the client: client to router, router to server, relay config, then Kea.
 
