@@ -135,7 +135,7 @@ sudo systemctl enable --now kea-dhcp4
 ss -ulpn | grep :67
 tail -f /var/log/kea/kea-dhcp4.log
 ```
-The fun part is watching the DORA (Discover, Offer, Request, Acknowledge) request live through the linux server and Virtual PC
+The fun part is watching the DORA (Discover, Offer, Request, Acknowledge) request live through the linux server...
 <img width="666" height="222" alt="dora" src="https://github.com/user-attachments/assets/34ccddc7-5c1b-436f-81fa-96747c44c387" />
 
 ### 4. Router configuration (MikroTik CHR)
@@ -221,8 +221,6 @@ These are the problems I actually hit while building this, and how I found them.
 |---|---|---|
 | Rocky interface shows `disconnected`, only loopback has an IP | No connection profile for the interface | Create a static profile with `nmcli`, make sure the link is cabled and both nodes are running |
 | Client says no DHCP server found, but pings work | The relay was bound to the wrong router port (ether1 instead of the switch-facing ether2) | Recreate the relay with `interface=` set to the port the clients are on. Identify ports with `/interface print stats` and watch which RX counter increases |
-| `kea-dhcp4 -t` reports errors | Stock sample config left in the file (missing commas, duplicate options, trailing commas) | Start from a clean minimal file. `python3 -m json.tool <file>` shows the exact line |
-| PC3 could not ping anyone | PC3 was cabled straight to the router instead of the switch | Redraw the link to a switch port, check every link dot is green and every PC is started |
 | Host not reachable from a PC | Switch ports on different VLANs, or the router address on the wrong port | Set the router port and all PC ports to `access` with the same VLAN, check `/ip address print` |
 | `bridge 'ethernet0.vnet' already exist` (uBridge) | Stale uBridge state after a crash or a redrawn link | Stop nodes, delete the link, end leftover `ubridge.exe` and `gns3server.exe` in Task Manager, reopen GNS3, redraw the link |
 | `vnet ethernet0.vnet not in VMX file` | The VM's adapter was NAT, not a custom VMnet | Power off the VM, set the adapter to a custom VMnet in VMware, then redraw the link |
@@ -242,16 +240,12 @@ Lessons learned:
 .
 ├── README.md
 ├── docs/            topology diagram, screenshots
-├── configs/
-│   ├── rocky/       kea-dhcp4.conf
-│   └── r1/          RouterOS export
-├── gns3/            .gns3 project file (no disk images)
-└── tests/           test results
+├── configs/         r1.txt, r2.txt, kea-dhcp4.conf
 ```
 
 ## Roadmap
 
 - [x] Stage 1: Kea DHCP, one MikroTik relay, three clients
-- [ ] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
-- [ ] Stage 3: second router (r2), OSPF between sites, VLAN 30 at the branch, relay across the routed link
+- [x] Stage 2: VLAN 10 and 20 on r1 with a trunk to the switch, a second Kea subnet
+- [x] Stage 3: second router (r2), VLAN 30 at the branch, relay across the routed link (its a static route to r1)
 - [ ] Stage 4: Unbound DNS, static reservations, internet access via NAT, failure tests, Packet Tracer version
