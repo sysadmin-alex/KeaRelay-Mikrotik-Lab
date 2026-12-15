@@ -1,8 +1,8 @@
-# Rocky Linux Kea DHCP Server with MikroTik DHCP Relays and PXE Boot (GNS3)
+# Rocky Linux Kea DHCP Server hosting UnBound DNS, NTP and PXE Boot (GNS3)
 
 This lab started as a simple "can I get Kea DHCP working with a MikroTik relay?" project and gradually evolved into a small multi-site network with VLANs, centralized DHCP, DNS, NTP, and PXE booting.
 
-The goal was to understand how DHCP relays actually work across routed networks instead of simply following a guide. Along the way I broke plenty of things, learned how to troubleshoot them, and ended up with a much better understanding of MikroTik RouterOS, Kea DHCP, GNS3, and Rocky Linux networking.
+The goal was to understand how DHCP relays actually work across routed networks instead of simply following a guide. Along the way I broke plenty of things, learned how to troubleshoot them, and ended up with a much better understanding of MikroTik RouterOS, Kea DHCP, GNS3, and Linux networking (nmtui).
 
 ## Lab Demo
 
@@ -31,7 +31,7 @@ The goal was to understand how DHCP relays actually work across routed networks 
 
 ## Topology
 
-![Topology Diagram](https://github.com/user-attachments/assets/b45e7851-c189-42c2-8997-388bbee51250)
+![Topology Diagram](<img width="1026" height="662" alt="image" src="https://github.com/user-attachments/assets/63eff7ec-3e7e-499f-8445-49f2ec2089be" />)
 
 ---
 
