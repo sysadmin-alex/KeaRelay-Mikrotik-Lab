@@ -1,11 +1,17 @@
-# Rocky Linux Kea DHCP Server with MikroTik DHCP Relay (GNS3)
+# Rocky Linux Kea DHCP Server with MikroTik DHCP Relays and PXE Boot (GNS3)
 
-This lab started as a simple "can I get Kea DHCP working with a MikroTik relay?" project and slowly grew into a small multi-site network with VLANs, routing, centralized DNS, and NTP.
+This lab started as a simple "can I get Kea DHCP working with a MikroTik relay?" project and gradually evolved into a small multi-site network with VLANs, centralized DHCP, DNS, NTP, and PXE booting.
 
-The goal was to understand how DHCP relays actually work across routed networks instead of simply following a guide. Along the way I broke plenty of things, learned how to troubleshoot them, and ended up with a much better understanding of MikroTik, Kea DHCP, GNS3, and Rocky Linux networking.
+The goal was to understand how DHCP relays actually work across routed networks instead of simply following a guide. Along the way I broke plenty of things, learned how to troubleshoot them, and ended up with a much better understanding of MikroTik RouterOS, Kea DHCP, GNS3, and Rocky Linux networking.
 
-**Current Status:** Stage 4 complete ✅  
-(Multi-VLAN DHCP relay, branch site, Unbound DNS, and internet access.)
+## Lab Demo
+
+### PXE Network Boot
+
+![PXE Boot Demo](<img width="800" height="381" alt="17bb2223-76a1-4f0b-90ed-3b8c33fabe52" src="https://github.com/user-attachments/assets/df2159c0-f6a1-4842-8874-36d9d960d186" />)
+
+**Current Status:** Stage 5 Complete ✅  
+(Multi-VLAN DHCP relay, branch connectivity, Unbound DNS, Chrony NTP, internet access, and PXE booting.)
 
 ---
 
@@ -14,11 +20,12 @@ The goal was to understand how DHCP relays actually work across routed networks 
 - Centralized DHCP using Kea DHCP on Rocky Linux
 - DHCP relays using MikroTik CHR routers
 - Multiple VLANs served from a single DHCP server
-- A branch site connected over a routed link
+- Branch site connected over a routed link
 - Centralized DNS using Unbound
 - Centralized NTP using Chrony
+- PXE boot deployment support
 - Built entirely inside GNS3
-- Tested and troubleshooted with packet captures and logs
+- Tested and troubleshooted using packet captures and logs
 
 ---
 
@@ -37,31 +44,31 @@ The goal was to understand how DHCP relays actually work across routed networks 
 | Staff | 10.0.20.0/24 | 10.0.20.1 (r1 VLAN20) | DHCP pool 10.0.20.100-10.0.20.200 |
 | Guests | 10.0.30.0/24 | 10.0.30.1 (r2 VLAN30) | DHCP pool 10.0.30.100-10.0.30.200 |
 
-Addresses `.2` through `.99` are intentionally left available for static devices such as servers, printers, access points, or future lab additions.
+Addresses `.2` through `.99` are intentionally reserved for infrastructure devices, servers, printers, access points, and future lab expansion.
 
 ---
 
 ## How the DHCP Relay Works
 
-This was one of the main things I wanted to understand during the project.
+One of the primary goals of this project was understanding how DHCP functions across routed networks.
 
-A DHCP client starts by sending a broadcast packet, but routers don't forward broadcasts between networks. Without some help, a DHCP server sitting on another subnet would never see the request.
+A DHCP client initially sends a broadcast packet, but routers do not forward broadcasts between networks. Without a relay, a DHCP server located on a different subnet would never receive the request.
 
-That's where the relay comes in:
+The process works like this:
 
 1. A client broadcasts a DHCP Discover.
 2. The router receives the broadcast on the client VLAN.
 3. The router forwards it as a unicast packet to the Kea server.
-4. The router inserts its own interface address (`giaddr`) into the request.
-5. Kea uses that relay address to determine which subnet the client belongs to.
-6. Kea responds to the relay.
+4. The router inserts its interface address (`giaddr`) into the request.
+5. Kea determines which subnet should be used based on that relay address.
+6. Kea replies to the relay.
 7. The relay forwards the response back to the client.
 
-For this to work correctly, Kea needs:
+For this to work correctly, Kea requires:
 
 - A matching `subnet4` definition
-- A valid route back to the relay
-- The relay address to fall within the configured subnet
+- A valid return route to the relay
+- The relay interface address to fall within the configured subnet
 
 ---
 
@@ -69,11 +76,11 @@ For this to work correctly, Kea needs:
 
 | Component | Role | Version |
 |------------|------------|------------|
-| Rocky Linux | DHCP, DNS, and NTP server | 10.3 |
+| Rocky Linux | DHCP, DNS, NTP, PXE services | 10.3 |
 | MikroTik CHR | Routing and DHCP relay | RouterOS CHR |
 | GNS3 | Network simulation platform | Current |
-| VPCS | Test clients | Built into GNS3 |
-| VMware Workstation | Rocky Linux VM | Current |
+| VPCS | Test clients | Included with GNS3 |
+| VMware Workstation | Rocky Linux VM hosting | Current |
 
 ---
 
@@ -88,7 +95,7 @@ IP Address: 10.0.99.10
 Gateway:   10.0.99.1
 ```
 
-This machine eventually became the DHCP, DNS, and NTP server for the entire lab.
+This machine became the central infrastructure server for the lab.
 
 ---
 
@@ -105,82 +112,13 @@ sudo firewall-cmd --reload
 
 ## 3. Configure Kea
 
-File location:
+Configuration file:
 
 ```text
 /etc/kea/kea-dhcp4.conf
 ```
 
-(A copy is also included in `configs/`.)
-
-```json
-{
-  "Dhcp4": {
-    "interfaces-config": {
-      "interfaces": [ "ens36" ],
-      "dhcp-socket-type": "udp"
-    },
-
-    "control-socket": {
-      "socket-type": "unix",
-      "socket-name": "/var/run/kea/kea4-ctrl-socket"
-    },
-
-    "lease-database": {
-      "type": "memfile",
-      "persist": true,
-      "name": "/var/lib/kea/kea-leases4.csv"
-    },
-
-    "valid-lifetime": 3600,
-
-    "option-data": [
-      { "name": "domain-name-servers", "data": "10.0.99.10" },
-      { "name": "domain-name", "data": "lan.com" }
-    ],
-
-    "subnet4": [
-      {
-        "id": 10,
-        "subnet": "10.0.10.0/24",
-        "pools": [
-          { "pool": "10.0.10.100 - 10.0.10.200" }
-        ],
-        "option-data": [
-          { "name": "routers", "data": "10.0.10.1" }
-        ]
-      },
-      {
-        "id": 20,
-        "subnet": "10.0.20.0/24",
-        "pools": [
-          { "pool": "10.0.20.100 - 10.0.20.200" }
-        ],
-        "option-data": [
-          { "name": "routers", "data": "10.0.20.1" }
-        ]
-      },
-      {
-        "id": 30,
-        "subnet": "10.0.30.0/24",
-        "pools": [
-          { "pool": "10.0.30.100 - 10.0.30.200" }
-        ],
-        "option-data": [
-          { "name": "routers", "data": "10.0.30.1" }
-        ]
-      }
-    ]
-  }
-}
-```
-
-### Notes
-
-- `dhcp-socket-type: udp` is used because every DHCP request reaches Kea through a relay.
-- The lab domain is `lan.com`.
-- The DHCP server also advertises itself as the DNS server.
-- DNS is provided by Unbound running on the same Rocky Linux VM.
+A copy is also included in the `configs/` directory.
 
 Validate the configuration before restarting the service:
 
@@ -188,9 +126,16 @@ Validate the configuration before restarting the service:
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
 
-One of the coolest parts of the project was watching the DHCP DORA process (Discover, Offer, Request, Acknowledge) happen live while testing clients.
+One of the most interesting parts of the project was watching the DHCP DORA process (Discover, Offer, Request, Acknowledge) happen live while testing clients.
 
 ![DHCP DORA Process](https://github.com/user-attachments/assets/34ccddc7-5c1b-436f-81fa-96747c44c387)
+
+### Notes
+
+- `dhcp-socket-type: udp` is used because all DHCP requests reach Kea through a relay.
+- The lab domain is `lan.com`.
+- The DHCP server advertises itself as the DNS server.
+- DNS is provided by Unbound running on the same Rocky Linux VM.
 
 ---
 
@@ -216,12 +161,12 @@ add disabled=no dst-address=10.0.30.0/24 gateway=10.0.0.2
 
 /system ntp client
 set enabled=yes
+
 /system ntp client servers
 add address=10.0.99.10
 
 /system logging
 add topics=dhcp
-
 ```
 
 ---
@@ -244,6 +189,7 @@ add disabled=no dst-address=0.0.0.0/0 gateway=10.0.0.1
 
 /system ntp client
 set enabled=yes
+
 /system ntp client servers
 add address=10.0.99.10
 ```
@@ -252,11 +198,11 @@ add address=10.0.99.10
 
 ## 6. GNS3 Notes
 
-A few things that tripped me up:
+A few things that tripped me up while building the lab:
 
 - The Rocky VM is attached using a custom VMware VMnet.
 - GNS3 Ethernet switches are configured through **Right Click → Configure**.
-- Every client-facing port is configured as an access port in the appropriate VLAN.
+- Client-facing switch ports are configured as access ports in the correct VLAN.
 - Starting devices in the right order helps:
   1. Routers
   2. Rocky VM
@@ -266,7 +212,7 @@ A few things that tripped me up:
 
 ## Infrastructure Services
 
-Once DHCP was working reliably, I started turning the Rocky server into a small infrastructure box for the entire lab.
+Once DHCP was working reliably, I turned the Rocky server into a small infrastructure platform for the entire lab.
 
 Instead of only providing DHCP, the server now handles:
 
@@ -274,7 +220,7 @@ Instead of only providing DHCP, the server now handles:
 - DNS using Unbound
 - NTP using Chrony
 
-This means every device in the topology can get an IP address, resolve names, and synchronize its clock from a single Linux server.
+This allows every device in the environment to obtain an IP address, resolve names, and synchronize time from a single Linux server.
 
 ### Network Services
 
@@ -288,15 +234,13 @@ This means every device in the topology can get an IP address, resolve names, an
 
 ### NTP Configuration (Chrony)
 
-After getting DHCP working, I wanted consistent timestamps across the lab. Having routers, servers, and clients all agree on the time makes troubleshooting a lot easier, especially when you're comparing logs.
-
-Enable and start Chrony:
+After getting DHCP working, I wanted consistent timestamps across the lab. Having routers, servers, and clients all agree on the time makes troubleshooting significantly easier.
 
 ```bash
 sudo systemctl enable --now chronyd
 ```
 
-Add the following to `/etc/chrony.conf`:
+Add to `/etc/chrony.conf`:
 
 ```conf
 server 0.gr.pool.ntp.org iburst
@@ -304,8 +248,6 @@ server 0.gr.pool.ntp.org iburst
 allow 10.0.0.0/16
 local stratum 10
 ```
-
-Allow NTP through the firewall:
 
 ```bash
 sudo firewall-cmd --permanent --add-service=ntp
@@ -319,63 +261,11 @@ sudo firewall-cmd --reload
 /system/ntp/client/print
 ```
 
-### Verify
-
-```routeros
-/system/ntp/client/print status
-```
-
 ---
 
 ### DNS Configuration (Unbound)
 
-Remembering IP addresses gets old quickly, so I installed Unbound to provide local DNS records for lab devices while forwarding internet queries upstream.
-
-Configuration file:
-
-```text
-/etc/unbound/conf.d/lab.conf
-```
-
-```yaml
-server:
-    interface: 0.0.0.0
-    port: 53
-
-    access-control: 127.0.0.0/8 allow
-    access-control: 10.0.0.0/16 allow
-
-    hide-identity: yes
-    hide-version: yes
-
-    local-zone: "lan.com." static
-
-    local-data: "keavm.lan.com. IN A 10.0.99.10"
-    local-data: "r1.lan.com. IN A 10.0.0.1"
-    local-data: "r2.lan.com. IN A 10.0.0.2"
-
-    local-data-ptr: "10.0.99.10 keavm.lan.com."
-    local-data-ptr: "10.0.0.1 r1.lan.com."
-    local-data-ptr: "10.0.0.2 r2.lan.com."
-
-    private-address: 10.0.0.0/16
-
-forward-zone:
-    name: "."
-    forward-addr: 1.1.1.1
-    forward-addr: 8.8.8.8
-```
-
-Enable DNS and start Unbound:
-
-```bash
-sudo firewall-cmd --permanent --add-service=dns
-sudo firewall-cmd --reload
-
-sudo systemctl enable --now unbound
-```
-
-### Verify
+Remembering IP addresses gets old quickly, so I deployed Unbound to provide local DNS records while forwarding internet requests upstream.
 
 ```bash
 dig r1.lan.com @10.0.99.10
@@ -383,7 +273,37 @@ dig cloudflare.com @10.0.99.10
 ping cloudflare.com
 ```
 
-Because the DHCP server advertises `10.0.99.10` as the DNS server, clients automatically use Unbound for both local and internet name resolution.
+Because DHCP advertises `10.0.99.10` as the DNS server, clients automatically use Unbound for both internal and internet name resolution.
+
+---
+
+## PXE Boot Deployment
+
+Once the core network services were stable, I extended the lab to support PXE booting.
+
+The Rocky Linux server now provides DHCP, DNS, NTP, and PXE-related services from a centralized platform, allowing systems to boot and install operating systems directly across the network.
+
+### PXE Components
+
+| Service | Software |
+|----------|----------|
+| DHCP | Kea DHCP |
+| DNS | Unbound |
+| NTP | Chrony |
+| PXE/TFTP | See Guide Below |
+
+### PXE Boot Guide
+
+Full deployment guide:
+
+**➡️ INSERT-PXE-LINK-HERE**
+
+### Why I Added PXE
+
+- Automated operating system deployment
+- Centralized provisioning
+- Hands-on experience with network booting
+- Better understanding of enterprise imaging workflows
 
 ---
 
@@ -419,13 +339,13 @@ cat /var/lib/kea/kea-leases4.csv
 
 ## Troubleshooting
 
-These are real issues I ran into while building the lab.
+These are real issues I encountered while building the environment.
 
 | Symptom | Cause | Fix |
 |----------|----------|----------|
 | Rocky interface shows `disconnected` | No connection profile | Create a static profile using `nmtui` |
-| DHCP requests fail but pings work | Relay bound to the wrong interface | Recreate the relay on the client-facing interface |
-| Host unreachable | Interface IP configured on the wrong port | Verify IP assignments |
+| DHCP requests fail but pings work | Relay bound to wrong interface | Recreate relay on correct client-facing interface |
+| Host unreachable | Interface configured on wrong port | Verify IP assignments |
 | `bridge 'ethernet0.vnet' already exist` | Stale uBridge state | Remove links and restart GNS3 processes |
 | `vnet ethernet0.vnet not in VMX file` | VM configured with NAT | Use a custom VMnet |
 | `No VMnet interface available` | Missing host adapter | Enable a host virtual adapter |
@@ -436,7 +356,7 @@ These are real issues I ran into while building the lab.
 - Don't let GNS3 automatically rewrite VMware adapter settings.
 - A successful ping only proves Layer 3 connectivity.
 - Packet captures save hours of guessing.
-- DHCP troubleshooting is much easier when working from the client outward.
+- DHCP troubleshooting is easier when working from the client outward.
 - Logs usually tell the truth long before diagrams do.
 
 ---
@@ -455,6 +375,8 @@ These are real issues I ran into while building the lab.
 └── gns3/
 ```
 
+---
+
 ## Skills Demonstrated
 
 - DHCP relay architecture
@@ -466,6 +388,7 @@ These are real issues I ran into while building the lab.
 - Kea DHCP deployment
 - Unbound DNS deployment
 - Chrony NTP deployment
+- PXE boot deployment
 - Packet capture analysis
 - Network troubleshooting
 - GNS3 lab design
@@ -478,6 +401,8 @@ These are real issues I ran into while building the lab.
 - [x] Stage 2: VLAN 10 and VLAN 20 on r1 with a trunk to the switch
 - [x] Stage 3: Second router (r2), VLAN 30, and DHCP relay across a routed link
 - [x] Stage 4: Unbound DNS, Chrony NTP, and internet access
-- [ ] Stage 5: Static reservations and PXE booting over TFTP
+- [x] Stage 5: PXE booting over TFTP
 
 ---
+
+This project started as a DHCP relay experiment and ended up becoming a small multi-service network environment with centralized DHCP, DNS, NTP, and PXE infrastructure. It turned into one of the most educational networking labs I've built and gave me a much deeper understanding of how enterprise-style services interact across routed networks.
