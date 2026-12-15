@@ -31,7 +31,7 @@ The goal was to understand how DHCP relays actually work across routed networks 
 
 ## Topology
 
-![Topology Diagram](<img width="1026" height="662" alt="image" src="https://github.com/user-attachments/assets/63eff7ec-3e7e-499f-8445-49f2ec2089be" />)
+<img width="1026" height="662" alt="image" src="https://github.com/user-attachments/assets/63eff7ec-3e7e-499f-8445-49f2ec2089be" />
 
 ---
 
