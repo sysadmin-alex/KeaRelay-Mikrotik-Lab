@@ -8,7 +8,7 @@ The goal was to understand how DHCP relays actually work across routed networks 
 
 ### PXE Network Boot
 
-![PXE Boot Demo](<img width="800" height="381" alt="17bb2223-76a1-4f0b-90ed-3b8c33fabe52" src="https://github.com/user-attachments/assets/df2159c0-f6a1-4842-8874-36d9d960d186"/>)
+<img width="800" height="381" alt="17bb2223-76a1-4f0b-90ed-3b8c33fabe52" src="https://github.com/user-attachments/assets/eb67b13b-437d-400f-a5e0-157143f276b8" />
 
 **Current Status:** Stage 5 Complete ✅  
 (Multi-VLAN DHCP relay, branch connectivity, Unbound DNS, Chrony NTP, internet access, and PXE booting.)
