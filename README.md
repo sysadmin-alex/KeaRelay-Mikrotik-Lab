@@ -6,7 +6,7 @@ The goal was to understand how DHCP relays actually work across routed networks 
 
 ## Lab Demo
 
-### PXE Network Boot -> tcpdump port 69 or port 80
+### PXE Network Boot -> tcpdump port 69 or port 80 (TFTP/HTTP)
 
 <img width="800" height="381" alt="17bb2223-76a1-4f0b-90ed-3b8c33fabe52" src="https://github.com/user-attachments/assets/eb67b13b-437d-400f-a5e0-157143f276b8" />
 
