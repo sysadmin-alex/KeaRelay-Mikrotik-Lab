@@ -296,7 +296,34 @@ The Rocky Linux server now provides DHCP, DNS, NTP, and PXE-related services fro
 
 Full deployment guide:
 
-**➡️ INSERT-PXE-LINK-HERE**
+```bash
+dnf install -y tftp-server httpd syslinux-tftpboot
+systemctl enable --now tftp.socket httpd
+
+#MOUNT and COPY rocky images
+mkdir -p /mnt/iso /var/www/html/rocky10 /var/lib/tftpboot/rocky10/EFI/BOOT
+mount -o loop /path/to/Rocky-10-x86_64-dvd.iso /mnt/iso
+cp -av /mnt/iso/. /var/www/html/rocky10/
+cp /mnt/iso/images/pxeboot/{vmlinuz,initrd.img} /var/lib/tftpboot/rocky10/
+cp -av /mnt/iso/EFI/BOOT/* /var/lib/tftpboot/rocky10/EFI/BOOT/
+
+#ADD THIS TO /var/lib/tftpboot/rocky10/EFI/BOOT/grub.cfg >>
+
+set timeout=5
+
+menuentry 'Rocky 10 Automated Install (Kickstart)' {
+    linuxefi /rocky10/vmlinuz inst.repo=http://10.0.30.10/rocky10/BaseOS inst.ks=http://10.0.30.10/ks/ks.cfg ip=dhcp
+    initrdefi /rocky10/initrd.img
+}
+
+#ADD Firewall Entries for http and tftp >>
+firewall-cmd --add-service=tftp --add-service=http --permanent
+firewall-cmd --reload
+
+#RESTORE SELinux Contexts to serve properly
+restorecon -Rv /var/lib/tftpboot /var/www/html
+```
+
 
 ### Why I Added PXE
 
