@@ -429,9 +429,7 @@ These are real issues I encountered while building the environment.
 - [x] Stage 2: VLAN 10 and VLAN 20 on r1 with a trunk to the switch
 - [x] Stage 3: Second router (r2), VLAN 30, and DHCP relay across a routed link
 - [x] Stage 4: Unbound DNS, Chrony NTP, and internet access
-- [x] Stage 5: PXE booting over TFTP
-- [ ] Stage 6: RSYSLOG Centralized logs to server from r1,r2,Kea,Unbound,NTP(Chronyd)
-
+- [x] Stage 5: PXE booting over TFTP, RSYSLOG Centralized Logs
 ---
 
 This project started as a DHCP relay experiment and ended up becoming a small multi-service network environment with centralized DHCP, DNS, NTP, and PXE infrastructure. It turned into one of the most educational networking labs I've built and gave me a much deeper understanding of how enterprise-style services interact across routed networks.
