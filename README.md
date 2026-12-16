@@ -31,7 +31,8 @@ The goal was to understand how DHCP relays actually work across routed networks 
 
 ## Topology
 
-<img width="1026" height="662" alt="image" src="https://github.com/user-attachments/assets/63eff7ec-3e7e-499f-8445-49f2ec2089be" />
+<img width="1073" height="668" alt="image" src="https://github.com/user-attachments/assets/28395120-91f3-421d-a76a-6ba0bff7a130" />
+
 
 ---
 
@@ -429,6 +430,7 @@ These are real issues I encountered while building the environment.
 - [x] Stage 3: Second router (r2), VLAN 30, and DHCP relay across a routed link
 - [x] Stage 4: Unbound DNS, Chrony NTP, and internet access
 - [x] Stage 5: PXE booting over TFTP
+- [ ] Stage 6: RSYSLOG Centralized logs to server from r1,r2,Kea,Unbound,NTP(Chronyd)
 
 ---
 
