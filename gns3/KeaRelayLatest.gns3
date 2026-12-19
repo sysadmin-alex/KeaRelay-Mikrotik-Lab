@@ -21,9 +21,9 @@
                 "drawing_id": "76bd710f-4b42-406f-a31e-35e2ec259c3b",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg width=\"124\" height=\"24\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#dfe1e2\" fill-opacity=\"1.0\">VLAN 30 -  Guests</text></svg>",
-                "x": -384,
-                "y": 53,
+                "svg": "<svg width=\"127\" height=\"24\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#dfe1e2\" fill-opacity=\"1.0\">VLAN 30 - Servers</text></svg>",
+                "x": -326,
+                "y": 42,
                 "z": 2
             },
             {
@@ -31,8 +31,8 @@
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"112\" height=\"24\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#dfe1e2\" fill-opacity=\"1.0\">VLAN 10 - Users</text></svg>",
-                "x": -693,
-                "y": 90,
+                "x": -690,
+                "y": 85,
                 "z": 2
             },
             {
@@ -40,8 +40,17 @@
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"112\" height=\"24\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#dfe1e2\" fill-opacity=\"1.0\">VLAN 20 -  Staff</text></svg>",
-                "x": -814,
-                "y": -22,
+                "x": -807,
+                "y": -29,
+                "z": 2
+            },
+            {
+                "drawing_id": "2c6989e2-1811-4813-abe2-602a7e0e96fa",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"80\" height=\"24\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"bold\" fill=\"#dfe1e2\" fill-opacity=\"1.0\">PXE_Client </text></svg>",
+                "x": -224,
+                "y": 74,
                 "z": 2
             }
         ],
@@ -133,8 +142,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "ether2",
-                            "x": -70,
-                            "y": 30
+                            "x": -47,
+                            "y": 56
                         },
                         "node_id": "525083cc-bbed-47c7-94d0-ed95e434662c",
                         "port_number": 0
@@ -149,42 +158,6 @@
                             "y": -23
                         },
                         "node_id": "0c23aecd-b220-40cd-94f1-149b288710e6",
-                        "port_number": 0
-                    }
-                ],
-                "suspend": false
-            },
-            {
-                "filters": {},
-                "link_id": "35c75f94-d1c3-49a2-82c0-cae9d15f90ef",
-                "link_style": {
-                    "color": "#dfe1e2",
-                    "type": 1,
-                    "width": 2
-                },
-                "nodes": [
-                    {
-                        "adapter_number": 0,
-                        "label": {
-                            "rotation": 0,
-                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                            "text": "e0",
-                            "x": 31,
-                            "y": 69
-                        },
-                        "node_id": "67548eb7-08a0-451b-9f94-bb0fd11c977d",
-                        "port_number": 0
-                    },
-                    {
-                        "adapter_number": 0,
-                        "label": {
-                            "rotation": 0,
-                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                            "text": "ether1",
-                            "x": 44,
-                            "y": -24
-                        },
-                        "node_id": "525083cc-bbed-47c7-94d0-ed95e434662c",
                         "port_number": 0
                     }
                 ],
@@ -277,8 +250,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "ether1",
-                            "x": -28,
-                            "y": -26
+                            "x": -47,
+                            "y": 23
                         },
                         "node_id": "25012c18-3c89-4da2-af7f-62da564cb00b",
                         "port_number": 0
@@ -289,8 +262,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "ether3",
-                            "x": 38,
-                            "y": 45
+                            "x": 74,
+                            "y": 12
                         },
                         "node_id": "525083cc-bbed-47c7-94d0-ed95e434662c",
                         "port_number": 0
@@ -313,8 +286,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "ether2",
-                            "x": -24,
-                            "y": 47
+                            "x": -19,
+                            "y": 57
                         },
                         "node_id": "25012c18-3c89-4da2-af7f-62da564cb00b",
                         "port_number": 0
@@ -325,8 +298,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "e0",
-                            "x": 54,
-                            "y": -32
+                            "x": 40,
+                            "y": -49
                         },
                         "node_id": "0d684e2c-403a-4e7c-93df-d0bff57047a9",
                         "port_number": 0
@@ -361,8 +334,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "e1",
-                            "x": 6,
-                            "y": 35
+                            "x": -17,
+                            "y": 49
                         },
                         "node_id": "0d684e2c-403a-4e7c-93df-d0bff57047a9",
                         "port_number": 1
@@ -397,8 +370,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "e2",
-                            "x": 59,
-                            "y": 22
+                            "x": 20,
+                            "y": 72
                         },
                         "node_id": "0d684e2c-403a-4e7c-93df-d0bff57047a9",
                         "port_number": 2
@@ -433,8 +406,8 @@
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "e3",
-                            "x": 60,
-                            "y": 47
+                            "x": 48,
+                            "y": 52
                         },
                         "node_id": "0d684e2c-403a-4e7c-93df-d0bff57047a9",
                         "port_number": 3
@@ -444,7 +417,7 @@
             },
             {
                 "filters": {},
-                "link_id": "46f1b9dc-c211-435a-a47e-10636e373e25",
+                "link_id": "b47d39f7-391a-4f91-ae38-db6637e071b8",
                 "link_style": {
                     "color": "#dfe1e2",
                     "type": 1,
@@ -456,23 +429,59 @@
                         "label": {
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                            "text": "nat0",
-                            "x": 115,
-                            "y": 70
+                            "text": "e0",
+                            "x": -25,
+                            "y": -11
                         },
-                        "node_id": "c07b0ef4-2eaf-4253-bd42-a2c1c678f198",
+                        "node_id": "67548eb7-08a0-451b-9f94-bb0fd11c977d",
                         "port_number": 0
                     },
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
+                            "text": "ether3",
+                            "x": 72,
+                            "y": 22
+                        },
+                        "node_id": "25012c18-3c89-4da2-af7f-62da564cb00b",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "d3d166ef-d18d-44c8-811a-d0f15f26e39c",
+                "link_style": {
+                    "color": "#dfe1e2",
+                    "type": 1,
+                    "width": 2
+                },
+                "nodes": [
                     {
                         "adapter_number": 3,
                         "label": {
                             "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
                             "text": "ether4",
-                            "x": 4,
-                            "y": -6
+                            "x": 7,
+                            "y": -9
                         },
                         "node_id": "525083cc-bbed-47c7-94d0-ed95e434662c",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
+                            "text": "Ethernet 4",
+                            "x": 110,
+                            "y": 73
+                        },
+                        "node_id": "73e1570f-d0ec-450f-b71f-314fde333ff2",
                         "port_number": 0
                     }
                 ],
@@ -560,7 +569,7 @@
                 "port_name_format": "ether{port1}",
                 "port_segment_size": 0,
                 "properties": {
-                    "adapter_type": "virtio-net-pci",
+                    "adapter_type": "vmxnet3",
                     "adapters": 8,
                     "bios_image": "",
                     "bios_image_md5sum": null,
@@ -604,8 +613,8 @@
                 "symbol": ":/symbols/classic/router.svg",
                 "template_id": "62b1bc61-d8da-4b91-a0c8-23c74e8c58f1",
                 "width": 66,
-                "x": -397,
-                "y": -187,
+                "x": -433,
+                "y": -197,
                 "z": 1
             },
             {
@@ -619,12 +628,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                    "text": "switch1",
-                    "x": 6,
+                    "text": "sw1",
+                    "x": 18,
                     "y": -25
                 },
                 "locked": false,
-                "name": "switch1",
+                "name": "sw1",
                 "node_id": "0c23aecd-b220-40cd-94f1-149b288710e6",
                 "node_type": "ethernet_switch",
                 "port_name_format": "Ethernet{0}",
@@ -690,8 +699,8 @@
                 "symbol": ":/symbols/ethernet_switch.svg",
                 "template_id": "1966b864-93e7-32d5-965f-001384eec461",
                 "width": 72,
-                "x": -631,
-                "y": -56,
+                "x": -606,
+                "y": -80,
                 "z": 1
             },
             {
@@ -716,20 +725,20 @@
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,
                 "properties": {
-                    "adapter_type": "e1000",
-                    "adapters": 1,
+                    "adapter_type": "vmxnet3",
+                    "adapters": 2,
                     "headless": false,
                     "linked_clone": false,
                     "on_close": "power_off",
                     "usage": "",
-                    "use_any_adapter": false,
+                    "use_any_adapter": true,
                     "vmx_path": "C:\\Users\\Alex\\Documents\\Virtual Machines\\node1-recovered\\node1-recovered.vmx"
                 },
                 "symbol": ":/symbols/vmware_guest.svg",
                 "template_id": "52aa6f57-2b0c-4e11-90c3-0288b2397dc4",
                 "width": 65,
-                "x": -175,
-                "y": -280,
+                "x": -66,
+                "y": -308,
                 "z": 1
             },
             {
@@ -812,7 +821,7 @@
                 "port_name_format": "ether{port1}",
                 "port_segment_size": 0,
                 "properties": {
-                    "adapter_type": "virtio-net-pci",
+                    "adapter_type": "vmxnet3",
                     "adapters": 8,
                     "bios_image": "",
                     "bios_image_md5sum": null,
@@ -856,8 +865,8 @@
                 "symbol": ":/symbols/classic/router.svg",
                 "template_id": "62b1bc61-d8da-4b91-a0c8-23c74e8c58f1",
                 "width": 66,
-                "x": -256,
-                "y": -115,
+                "x": -242,
+                "y": -206,
                 "z": 1
             },
             {
@@ -871,12 +880,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                    "text": "switch2",
-                    "x": 6,
-                    "y": -25
+                    "text": "sw2",
+                    "x": 15,
+                    "y": -28
                 },
                 "locked": false,
-                "name": "switch2",
+                "name": "sw2",
                 "node_id": "0d684e2c-403a-4e7c-93df-d0bff57047a9",
                 "node_type": "ethernet_switch",
                 "port_name_format": "Ethernet{0}",
@@ -894,23 +903,25 @@
                             "ethertype": "",
                             "name": "Ethernet1",
                             "port_number": 1,
-                            "type": "access",
+                            "type": "dot1q",
                             "vlan": 30
                         },
                         {
                             "ethertype": "",
                             "name": "Ethernet2",
                             "port_number": 2,
-                            "type": "access",
+                            "type": "dot1q",
                             "vlan": 30
                         },
                         {
+                            "ethertype": "",
                             "name": "Ethernet3",
                             "port_number": 3,
-                            "type": "access",
-                            "vlan": 1
+                            "type": "dot1q",
+                            "vlan": 30
                         },
                         {
+                            "ethertype": "",
                             "name": "Ethernet4",
                             "port_number": 4,
                             "type": "access",
@@ -939,8 +950,8 @@
                 "symbol": ":/symbols/ethernet_switch.svg",
                 "template_id": "1966b864-93e7-32d5-965f-001384eec461",
                 "width": 72,
-                "x": -352,
-                "y": -27,
+                "x": -284,
+                "y": -50,
                 "z": 1
             },
             {
@@ -968,8 +979,8 @@
                 "symbol": ":/symbols/vpcs_guest.svg",
                 "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
                 "width": 65,
-                "x": -473,
-                "y": 113,
+                "x": -399,
+                "y": 108,
                 "z": 1
             },
             {
@@ -997,8 +1008,8 @@
                 "symbol": ":/symbols/vpcs_guest.svg",
                 "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
                 "width": 65,
-                "x": -355,
-                "y": 129,
+                "x": -302,
+                "y": 118,
                 "z": 1
             },
             {
@@ -1006,41 +1017,46 @@
                 "console": null,
                 "console_auto_start": false,
                 "console_type": "none",
-                "custom_adapters": [],
+                "custom_adapters": [
+                    {
+                        "adapter_number": 0,
+                        "adapter_type": "default"
+                    }
+                ],
                 "first_port_name": "",
                 "height": 59,
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                    "text": "PXE_ZombieVM",
-                    "x": -20,
-                    "y": -25
+                    "text": "PXEClient",
+                    "x": 432,
+                    "y": 145
                 },
                 "locked": false,
-                "name": "PXE_ZombieVM",
+                "name": "PXEClient",
                 "node_id": "93e786ae-b695-413e-9fbd-b21c177b9d61",
                 "node_type": "vmware",
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,
                 "properties": {
-                    "adapter_type": "e1000",
+                    "adapter_type": "vmxnet3",
                     "adapters": 1,
                     "headless": false,
                     "linked_clone": false,
                     "on_close": "power_off",
                     "usage": "",
-                    "use_any_adapter": false,
+                    "use_any_adapter": true,
                     "vmx_path": "C:\\Users\\Alex\\Documents\\Virtual Machines\\node3\\node3.vmx"
                 },
                 "symbol": ":/symbols/vmware_guest.svg",
                 "template_id": "f7f9f149-4806-414a-a45f-4392d63cc329",
                 "width": 65,
-                "x": -233,
-                "y": 118,
+                "x": -215,
+                "y": 106,
                 "z": 1
             },
             {
-                "compute_id": "vm",
+                "compute_id": "local",
                 "console": null,
                 "console_auto_start": false,
                 "console_type": "none",
@@ -1050,31 +1066,88 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #dfe1e2;fill-opacity: 1.0;",
-                    "text": "NAT1",
-                    "x": 59,
+                    "text": "Cloud",
+                    "x": 58,
                     "y": -25
                 },
                 "locked": false,
-                "name": "NAT1",
-                "node_id": "c07b0ef4-2eaf-4253-bd42-a2c1c678f198",
-                "node_type": "nat",
+                "name": "Cloud",
+                "node_id": "73e1570f-d0ec-450f-b71f-314fde333ff2",
+                "node_type": "cloud",
                 "port_name_format": "Ethernet{0}",
                 "port_segment_size": 0,
                 "properties": {
-                    "ports_mapping": [
+                    "interfaces": [
                         {
-                            "interface": "gns3br0",
-                            "name": "nat0",
-                            "port_number": 0,
+                            "name": "VMware Network Adapter VMnet1",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "VMware Network Adapter VMnet8",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "Ethernet 4",
+                            "special": false,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "Ethernet 5",
+                            "special": false,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "VMware Network Adapter VMnet2",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "VMware Network Adapter VMnet3",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "VMware Network Adapter VMnet4",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "VMware Network Adapter VMnet0",
+                            "special": true,
+                            "type": "ethernet"
+                        },
+                        {
+                            "name": "Tailscale",
+                            "special": false,
                             "type": "ethernet"
                         }
-                    ]
+                    ],
+                    "ports_mapping": [
+                        {
+                            "interface": "Ethernet 4",
+                            "name": "Ethernet 4",
+                            "port_number": 0,
+                            "type": "ethernet"
+                        },
+                        {
+                            "interface": "Ethernet 5",
+                            "name": "Ethernet 5",
+                            "port_number": 1,
+                            "type": "ethernet"
+                        }
+                    ],
+                    "remote_console_host": "",
+                    "remote_console_http_path": "/",
+                    "remote_console_port": 23,
+                    "remote_console_type": "none"
                 },
-                "symbol": ":/symbols/nat.svg",
-                "template_id": "df8f4ea9-33b7-3e96-86a2-c39bc9bb649c",
+                "symbol": ":/symbols/cloud.svg",
+                "template_id": "39e257dc-8412-3174-b6b3-0ee3ed6a43e9",
                 "width": 159,
-                "x": -613,
-                "y": -297,
+                "x": -619,
+                "y": -352,
                 "z": 1
             }
         ]
@@ -1082,5 +1155,5 @@
     "type": "topology",
     "variables": null,
     "version": "2.2.63",
-    "zoom": 120
+    "zoom": 103
 }
